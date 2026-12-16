@@ -209,3 +209,7 @@ Source-search helpers use Python's standard library and the existing case regist
 Maintained by Denis Shiryaev ([@DenisSergeevitch](https://github.com/DenisSergeevitch)).
 
 Special thanks to [Viktor](https://tiulp.in/) for the conversations about using Claude for family-history research that helped inspire this skill.
+
+### Checking whether research can stop
+
+Use this fork’s full checkout. For multi-route research run `python3 scripts/dispatch.py /private/case /private/case/plan.json --check-stop` before closing the case. Exit 3 means continue, 4 means externally blocked and 2 means repair the inputs. Exit 0 permits a [manual scope review](references/dispatch.md#before-stopping). The helper cannot keep a chat running by itself.

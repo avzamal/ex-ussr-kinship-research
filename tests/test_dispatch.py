@@ -213,6 +213,51 @@ class DispatchTest(unittest.TestCase):
         self.task.update(blocker='Subscription required', next_step='Return entry and heading')
         self.assertEqual(self.check()['incomplete_handoffs'], [])
 
+    def stop(self, expected):
+        path = self.case / 'plan.json'
+        path.write_text(json.dumps(self.plan), encoding='utf-8')
+        result = subprocess.run([sys.executable, '-I', str(ROOT / 'scripts/dispatch.py'),
+                                 '.', 'plan.json', '--check-stop'], cwd=self.case, capture_output=True)
+        self.assertEqual(result.returncode, expected, result.stderr)
+        return json.loads(result.stdout)['stop_check']
+
+    def test_stop_distinguishes_progress_and_external_dependency(self):
+        self.task['prior_search_ids'] = ['S1']
+        self.assertEqual(self.stop(3)['decision'], 'continue')
+        self.task.update(access='login')
+        self.assertEqual(self.stop(3)['decision'], 'continue')
+        self.task.update(blocker='Viewer requires sign-in', next_step='Return page 8')
+        self.assertEqual(self.stop(4)['decision'], 'blocked')
+        self.plan['tasks'].append(dict(self.task, id='other', source='press', access='open'))
+        self.plan['tasks'][1].pop('blocker')
+        self.assertEqual(self.stop(3)['decision'], 'continue')
+
+    def test_stop_reconciles_unassigned_history_and_new_leads(self):
+        self.task.update(state='inspected', search_id='S1', locator='vol 1', inspected='p. 7',
+                         outcome='Read')
+        self.assertEqual(self.stop(0)['decision'], 'review_scope')
+        self.add('search-log', search_id='S2', result_status='found', next_step='Read original')
+        self.assertEqual(self.stop(3)['unmapped_search_ids'], ['S2'])
+        self.task['prior_search_ids'] = ['S2']
+        self.assertEqual(self.stop(3)['unresolved_next_steps'], ['S2'])
+        self.plan['tasks'].append(dict(self.task, id='next', state='ready', locator='vol 3'))
+        self.assertEqual(self.stop(3)['decision'], 'continue')
+
+    def test_blocked_viewer_does_not_hide_unchecked_mirror(self):
+        self.add('search-log', search_id='S2', result_status='found', next_step='Inspect mirror')
+        self.task.update(access='payment', blocker='Fee', next_step='Request access',
+                         prior_search_ids=['S1', 'S2'])
+        self.assertEqual(self.stop(3)['unresolved_next_steps'], ['S2'])
+        self.task['blocked_steps'] = {'S2': 'Mirror also requires a subscription'}
+        self.assertEqual(self.stop(4)['decision'], 'blocked')
+        self.task.update(access='open', state='inspected', search_id='S1', locator='vol 1',
+                         inspected='p. 7', outcome='Read')
+        self.task.pop('blocker')
+        self.task.pop('next_step')
+        self.task.pop('blocked_steps')
+        self.task['resolved_steps'] = {'S2': 'Checked the mirror on p. 7'}
+        self.assertEqual(self.stop(0)['decision'], 'review_scope')
+
     def test_new_routes(self):
         from scripts.find_sources import catalogue
         urls = {row.url for row in catalogue((ROOT / 'references/seed-sources.md').read_text(encoding='utf8'))}

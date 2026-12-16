@@ -131,7 +131,35 @@ def prerequisites(tasks):
             del pending[key]
 
 
-def report(case, plan):
+def stop_check(tasks, searches, used, status, incomplete, handoff_ids):
+    """Check coverage of the supplied case log, including unassigned historical rows."""
+    mapped, resolved = set(), set()
+    for task in tasks:
+        prior = task.get('prior_search_ids', [])
+        reasons = task.get('resolved_steps', {})
+        if not isinstance(prior, list) or not isinstance(reasons, dict):
+            raise ValueError('expected prior_search_ids list and resolved_steps object')
+        if not set(prior) <= searches.keys() or not reasons.keys() <= set(prior):
+            raise ValueError('unknown prior search or resolution without a prior search')
+        mapped.update(prior)
+        for sid, reason in reasons.items():
+            if task.get('state') != 'inspected' or not isinstance(reason, str) or not reason.strip():
+                raise ValueError('resolved_steps requires an inspected return and a reason')
+            resolved.add(sid)
+        blocked = task.get('blocked_steps', {})
+        if not isinstance(blocked, dict) or not blocked.keys() <= set(prior):
+            raise ValueError('blocked_steps must refer to prior searches')
+        for sid, reason in blocked.items():
+            if (task['id'] not in handoff_ids or not isinstance(reason, str) or not reason.strip()):
+                raise ValueError('blocked_steps requires a blocked route and a reason per step')
+            resolved.add(sid)
+    missing = sorted(searches.keys() - used - mapped)
+    pending = sorted(sid for sid in mapped - used - resolved if searches[sid]['next_step'].strip())
+    decision = 'continue' if missing or pending or incomplete or status == 'open' else status
+    return dict(decision=decision, unmapped_search_ids=missing, unresolved_next_steps=pending)
+
+
+def report(case, plan, *, check_stop=False):
     people, claims, artifacts, searches = history(case)
     tasks = plan['tasks']
     slots = plan['slots']
@@ -251,24 +279,33 @@ def report(case, plan):
     status = 'open' if active else 'blocked' if handoffs else 'review_scope'
     incomplete = [t['id'] for group in handoffs.values() for t in group
                   if not t.get('blocker') or not t.get('next_step')]
-    return dict(status=status, waiting=waiting, dispatch=dispatch, review=review, handoffs=handoffs,
+    result = dict(status=status, waiting=waiting, dispatch=dispatch, review=review, handoffs=handoffs,
                 incomplete_handoffs=incomplete,
                 followups=followups, checkpoints=checkpoints, metrics=metrics,
                 pause_sources=sorted(paused), running=running)
+    if check_stop:
+        handoff_ids = {t['id'] for group in handoffs.values() for t in group}
+        result['stop_check'] = stop_check(tasks, searches, used_searches, status, incomplete, handoff_ids)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('case', type=Path)
     parser.add_argument('plan', type=Path)
+    parser.add_argument('--check-stop', action='store_true',
+                        help='exit 3 for unfinished work, 4 for blockers, 0 for manual scope review')
     args = parser.parse_args()
     try:
         plan = json.loads(bounded_file_bytes(args.plan, 4*1024*1024).decode('utf-8-sig'))
-        print(json.dumps(report(args.case, plan), ensure_ascii=False, indent=2))
+        result = report(args.case, plan, check_stop=args.check_stop)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if args.check_stop:
+            return {'continue': 3, 'blocked': 4, 'review_scope': 0}[result['stop_check']['decision']]
     except (ValueError, KeyError, TypeError, AttributeError, OSError, SourceError, OverflowError) as exc:
         parser.error(str(exc))
 
 
 if __name__ == '__main__':
     configure_utf8_stdio()
-    main()
+    raise SystemExit(main())

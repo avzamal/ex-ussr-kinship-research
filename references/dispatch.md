@@ -53,3 +53,18 @@ Only attribute claims after a researcher checks the source, identity and indepen
 - **open** means runnable, running or review work remains. **blocked** requires a precise report of remaining access needs. **review_scope** requires a final comparison to the original questions, assigned platforms, missing branches, pending correspondence and the evidence audit. No status automatically closes the case. Never infer absence beyond the pages read.
 - Set wall_seconds from the first launch to the report time, including gaps. Optionally include human_wait_seconds for total non-overlapping human wait and useful_at_seconds on inspected tasks for the elapsed time to a useful record. The report counts distinct range-checked search IDs and unresolved follow-ups. Supply seconds for every task for complete worker time. If timing is missing for running, inspected or blocked tasks, worker minutes are null. Record zero for a task blocked before launch. The rate counts distinct reviewed claim IDs absent from baseline_claims per elapsed hour. Reuse one ID for the same fact across copies. Missing baseline or duration yields a null rate. A known claim strengthened by a second record is valuable but contributes zero new claims.
 - For comparisons, freeze the initial case, access, resource limits and prompts. Change one factor per trial. Compare rates alongside bounded exclusions, narrowed leads, time to first useful record, human waits, duplicate reviews, unsupported conclusions and reachable follow-ups. A faster run that loses evidence or leaves accessible work behind fails the comparison.
+
+## Before stopping
+
+Run `python3 scripts/dispatch.py /private/case /private/case/plan.json --check-stop` after the last apparent return and again after any new finding. Use the same checkout and case throughout. A valid register audit checks consistency only.
+
+Reconcile every log row, including earlier unassigned searches. On the relevant task, list earlier IDs in `"prior_search_ids":["S-0001"]`. For an earlier next_step addressed by this inspected return, add a specific explanation such as `"resolved_steps":{"S-0001":"Read the original on sheet 8 under S-0004"}`. Keep unrelated searches separate. For an inaccessible route, map only affected prior searches and record the precise blocker and next action. A blocked viewer cannot settle a separate next_step. Try the suggested alternative. If that step also fails, explain it on the affected handoff with `"blocked_steps":{"S-0001":"The alternate copy also requires reader access"}`. Keep accessible alternatives queued. Recheck reported obstacles when access changes.
+
+| Exit | Decision | Action |
+|---|---|---|
+| 3 | continue | Keep the turn open. Dispatch available work, check active workers, reconcile unmapped rows or next steps, and complete missing handoffs. |
+| 2 | invalid input | Repair the plan or log and rerun. |
+| 4 | blocked | Report the specific external dependencies. Save the exact resumption point. |
+| 0 | review_scope | Compare the original request, current evidence and worker returns against the plan. Add overlooked routes and continue. Finish only after this review finds no useful accessible work. |
+
+The command cannot see omitted questions, test the truth of a blocker or control chat runtime. If the coordinator is unavailable, perform and record the same review manually. Never wait for an arbitrary number of minutes to pass.

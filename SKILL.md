@@ -4,6 +4,7 @@ description: Research family history and test kinship claims in the former USSR,
 compatibility: Works with Codex, Claude Code and other Agent Skills runtimes. An in-app browser or web search, PDF/DOCX/image reading and file creation are useful. Use available search, catalogues/APIs and local materials. If one tool is unavailable, continue other checks.
 metadata:
   version: "1.77.0"
+  fork_revision: "rolling-2"
   language: "en"
   reply_language: "user"
   region: "ex-USSR"
@@ -25,7 +26,7 @@ Match scope to narrow requests (e.g. parish-book discovery, page reading or regi
 
 # Skill updates
 
-Once at research start, check the [canonical repository](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) for updates. If available, notify the user in their language and ask whether to update (with consent, update via usual tools). Pending reply or after decline, continue with the current version without repeating the offer each cycle.
+This is the [avzamal fork](https://github.com/avzamal/ex-ussr-kinship-research). When asked to use this fork, load its full checkout at one revision before assigning work. Confirm `python3 scripts/dispatch.py --help` lists `--check-stop`. A downloaded SKILL.md and older installed scripts do not provide this workflow. Use a private working checkout if needed. Keep the installation unchanged unless asked to update it.
 
 # Autonomous research
 
@@ -38,7 +39,9 @@ Work independently for hours while useful checks remain. Do not ask whether to c
 5. After interruption or context compaction, resume from the current plan, relevant registers, latest checkpoint and user decisions under `references/research-coordination.md`. Use it for shared writes, handoffs or growing overhead. No additional agents or storage changes required. See `references/evidence-protocol.md` for corrections and connected-tree membership.
 6. When preparing or maintaining interview questions, update the working list as evidence changes (`references/relatives-interview.md`).
 
-For multi-route research follow [rolling assignments](references/dispatch.md) before assigning work and after each return. Use `scripts/dispatch.py` with standard registers or apply the same checks to the existing plan. Refill free slots, test image access early, redirect stalled searches and reconcile every reachable follow-up before reporting coverage. Keep the existing limits on delegation and source access.
+For multi-route work, read [rolling assignments](references/dispatch.md) and create a private plan.json before the first assignment. Give each user question and newly supplied locality its own checks. Run dispatch.py from this checkout after every return. A finished batch, report, evidence audit or checkpoint is a progress update. Keep working in the same turn while a useful route remains. Preserve delegation and access limits.
+
+**Before a final answer or closing a task**, run the stop check below. Reconcile all original questions, newly available leads and worker suggestions. When a web index is inconclusive, try the custodian’s own catalogue, alternate names and independent collections. Record the precise access obstacle for each remaining route. If scripts cannot run, perform the same reconciliation explicitly and disclose the limitation. Honor explicit user stops and genuine runtime limits.
 
 # Trees, GEDCOM and connected MCP tools
 
@@ -181,8 +184,12 @@ Use explainable statuses without numeric “truth percentages”:
 ## Step 10. Audit evidence
 
 ```bash
-python3 "/path/to/installed-skill/scripts/audit_evidence.py" --case-dir "/path/to/case"
+python3 scripts/audit_evidence.py --case-dir "/path/to/case"
+# Multi-route cases only. Run even if the register audit passes.
+python3 scripts/dispatch.py "/path/to/case" "/path/to/case/plan.json" --check-stop
 ```
+
+Read stop_check.decision. Exit 3 requires continued work or reconciliation now. Exit 2 requires repairing the inputs. Exit 4 means report specific external dependencies and leave the research blocked. Exit 0 permits manual scope review only. If any accessible lead remains, add it and continue. Never narrow the original goal to the last batch.
 
 Verify register–report links, independence and grounds for statuses. The audit checks registers, IDs in existing `final-report.md` and `report.html` (or `--report`), and explicit Markdown status fields. No Markdown copy required. Use repeated `--search-log` for selected parts. An unreadable log is an error. Read warnings about status or confidence near IDs in prose and HTML tables in context, including quoted or historical claims. Spot checks cannot certify the report or dictate a format. Reconcile dates, conclusions, other status text and stale notes. Investigate warnings against sources, fix broken links and preserve open questions. **Never promote a status to pass.** `single-source`, `hypothesis` and `unresolved` are valid. Check GEDCOM separately against registers under `references/gedcom.md`.
 
