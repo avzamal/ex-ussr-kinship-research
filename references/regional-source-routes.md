@@ -26,6 +26,8 @@ If an inventory search returns only adjacent years, try the parish name and targ
 
 | Question or route | Exact catalogue label |
 | --- | --- |
+| Kharkiv newspapers and public notices | `Karazin Back2News (Харків, Харьков, Kharkiv)` |
+| Kharkiv digital library items | `Karazin eScriptorium (Харків, Харьков, Kharkiv)` |
 | Find the relevant state archive | `Портал украинских госархивов` |
 | Search participating archive descriptions | `Archium: межархивный поисковый портал Украины` |
 | Relevant central historical holdings, when jurisdiction fits | `ЦДІАК (Киев)` |

@@ -38,6 +38,8 @@ Work independently for hours while useful checks remain. Do not ask whether to c
 5. After interruption or context compaction, resume from the current plan, relevant registers, latest checkpoint and user decisions under `references/research-coordination.md`. Use it for shared writes, handoffs or growing overhead. No additional agents or storage changes required. See `references/evidence-protocol.md` for corrections and connected-tree membership.
 6. When preparing or maintaining interview questions, update the working list as evidence changes (`references/relatives-interview.md`).
 
+For multi-route research follow [rolling assignments](references/dispatch.md) before assigning work and after each return. Use `scripts/dispatch.py` with standard registers or apply the same checks to the existing plan. Refill free slots, test image access early, redirect stalled searches and reconcile every reachable follow-up before reporting coverage. Keep the existing limits on delegation and source access.
+
 # Trees, GEDCOM and connected MCP tools
 
 - **Trees & GEDCOM:** Preserve any supplied tree and assess it as leads (`references/source-strategy.md` §7). To build or export a tree, open `references/gedcom.md` and produce a local `.ged` (default UTF-8 GEDCOM 5.5.1 or requested/supported version, e.g. GEDCOM 7, with citations and statuses; keep registers, log and unresolved alternatives in the case). The user chooses software and destination; app installation, MCP setup and external auto-sync are out of scope. An available connection neither selects an app/destination nor authorizes writes.
