@@ -196,6 +196,8 @@ New sources are welcome in `references/seed-sources.md`. Record verified owner, 
 
 The default search log is optional. If an existing or explicitly selected log cannot be read, the audit returns an error. When all selected logs parse cleanly, the summary lists artifact IDs without a search-log reference. Use the list to check unlinked finds. User-supplied material may appear there without any action needed.
 
+For prepaid or time-limited archive sessions, use the [timed archive workflow](references/research-coordination.md#timed-paid-archive-access) to prepare a queue, divide permitted copies among up to 15 authorized agents across models, and track unread pages. One researcher controls the signed-in viewer. The dispatcher recommends assignments and leaves login and delegation to the operator.
+
 For a case with multiple active searches, use the [rolling assignment guide](references/dispatch.md). Run `python3 scripts/dispatch.py /private/case /private/case/plan.json` after each return to retrieve prior work, flag repeats, group access requests, fill available slots and measure reviewed claims per hour. This read-only command prints private case data. The local catalogue also covers Kazan Federal University, Karazin newspapers and library collections, New York City vital records and the US 1950 census.
 
 Source-search helpers use Python's standard library and the existing case registers. Run `python3 -m unittest discover -s tests` to check local parsing, GWAR checkpoints, access failures, unresolved coverage and evidence registration against synthetic data. FamilySearch discovery and targeted viewing use the existing lawful browser session; its Python helpers analyze saved fragments. Keep private research files outside this checkout.

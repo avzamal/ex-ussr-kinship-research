@@ -2,6 +2,23 @@
 
 Use when resuming a case, coordinating already agreed parallel work, or when cataloging, checks and reporting take a significant share of research time. Small single-researcher cases need only existing registers and a working plan. These guidelines authorize no new delegation, publication or infrastructure changes.
 
+## Timed paid archive access
+
+**Before the clock starts.** Check what starts the timer, the archive’s time zone, and rules for copying, retention and sharing. Use authorized access only. Purchases and extensions require explicit approval. Finish public searches in advance. Rank primary and fallback volumes by the questions they could resolve. Record call numbers, stable links, localities, parishes, years, name variants and target sections. Distinguish catalogue descriptions from images actually opened. If time is already running, open the strongest candidate immediately.
+
+**One viewer, up to 15 helpers.** The lead controls one signed-in session and reconciles results. Never distribute credentials, cookies or access-bearing links. With delegation authorized, choose Luna, built-in Codex agents, other permitted agents or a mixture according to handwriting ability, privacy, user preferences, cost and runtime limits. Count all active helpers together. For example, assign 10 readers distinct ranges, 2 reviewers disputed entries, 2 researchers the next volumes and 1 coordinator the coverage log. Combine roles with fewer helpers or work solo. Share only permitted material with authorized recipients. If sharing is prohibited, use helpers for public catalogue navigation and coverage tracking. If copies cannot be retained, read the originals and take permitted notes while access lasts.
+
+**Example for one paid hour.** Adapt to actual time remaining. Move ahead as soon as ready.
+
+- **0–5 minutes.** Record the displayed expiry and time zone. Open a representative image, verify the heading, year and frame numbering, then send the first assignments immediately. Record any access barrier and move to the next candidate.
+- **5–50 minutes.** Keep acquiring relevant pages within archive limits. Refill each free reader’s queue on return. Reserve overlaps for explicit checks. Run public searches only when they help select the next pages without delaying viewer work. Defer detailed transcription and reporting when retained copies permit it.
+- **50–58 minutes.** Fill gaps and check reverse sides, adjacent entries, headings and copy legibility. If primary targets run out early, check fallback volumes and outstanding requests. If useful work is exhausted, explain why and report unused time. Assume the timer continues after closing unless the archive confirms otherwise.
+- **58–60 minutes.** Verify permitted files and notes, record the next unread frame for each incomplete range and sign out.
+
+**Track coverage.** Follow [rolling assignments](dispatch.md) with one plan writer. Keep a private range log with reader, question, call number, assigned and reviewed frames, folios, entry numbers, uncertainties and evidence references. Separate catalogue-only, inaccessible, saved but unread, sampled and fully read ranges. If frames 21–28 and 30–40 came back for 21–40, requeue frame 29. Limit negative findings to the entries actually examined.
+
+**After access ends.** Reconcile each return against available originals or permitted copies, resolve conflicting readings, update registers and run the usual stop check. Report confirmed links, candidates, gaps and next-session priorities separately. Expiry closes the viewer window only. Continue useful offline and public work.
+
 ## Resuming and saving a case
 
 After a break reconcile the current plan, relevant register rows, corrections and latest user decisions. Check current files before relying on an old report, repeating a question or rerunning a search. Before repeating a search or treating someone as a new lead, look for a saved record or identity assessment using known locators and relevant name forms or roles. A baptism can be filed under its godparent, and an earlier note may already distinguish a namesake. For dispersed case files, use an available local text search on targeted name and locator variants. Open the underlying entry and prior decision before reusing a match. Qualify gaps for files or formats the search did not cover. On handoff state how much history is available: full export, excerpts or summary. Leave missing history open and distinguish agent proposals from owner decisions. If interrupted before deciding how to apply a finding, record the material, open decision, reason and next step in the existing plan. Reconcile relevant changes under case rules while continuing other checks.

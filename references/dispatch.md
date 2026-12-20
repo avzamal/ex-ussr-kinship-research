@@ -2,6 +2,8 @@
 
 Use one coordinator for a multi-route case, including a solo search. Keep the plan and all output private outside the skill. This command works offline. It recommends work and validates recorded evidence. It does not launch agents, fetch pages, authorize purchases or certify kinship.
 
+For [timed paid access](research-coordination.md#timed-paid-archive-access), keep one live task per archive source. Track parallel readings of permitted copies in a private range log under that task. Count these readers and all other helpers against the same 15-agent ceiling. Reduce available slots to account for helpers outside the plan. Never invent source aliases to increase concurrency.
+
 ## Start a wave of work
 
 Use the case created by `init_case.py`. Read the existing plan, corrections and registers. List every relevant question and route, including pending and inaccessible ones. For split logs, reconcile the relevant rows first with `coverage_view.py`. Save a private JSON plan, for example:
