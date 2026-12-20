@@ -19,6 +19,22 @@ Use when resuming a case, coordinating already agreed parallel work, or when cat
 
 **After access ends.** Reconcile each return against available originals or permitted copies, resolve conflicting readings, update registers and run the usual stop check. Report confirmed links, candidates, gaps and next-session priorities separately. Expiry closes the viewer window only. Continue useful offline and public work.
 
+### Measure every paid session
+
+Before the first assignment, add these fields to the private range log. Record events as they happen, using timestamps with UTC offsets. Keep the log outside the skill.
+
+- Session: paid start, expiry, actual billed minutes and counting unit.
+- Page: archive, volume, folio and side, frame aliases, first acquisition time, review status, full review time and evidence reference. Count each side once across duplicate scans, crops, overlapping assignments and independent reviews. Split a two-page spread when identifiable. If sides cannot be distinguished consistently, use unique frames for the whole session and label the unit explicitly.
+- Wait: reader ID, ready but out of images at, supplied or reassigned at, reason. Record an explicit zero only when monitoring was complete.
+
+At expiry, report all three measures with the underlying counts. Keep this snapshot when updating coverage after offline work.
+
+1. **Unique pages read per paid hour** = 60 × R / M. R counts distinct pages acquired in this session and fully examined for the assigned question during paid access, including documented negative results. M is billed minutes, including unused paid time. Exclude thumbnails, partial readings and later completions.
+2. **Time waiting for images** = minutes per reader and total agent-minutes. Count only assigned readers ready to read but waiting for new images. Clip intervals to paid access, merge overlaps per reader, then sum across readers. Exclude active work, breaks and unassigned time. Never infer waits from gaps between messages.
+3. **Acquired pages examined** = 100 × R / A at expiry. A counts distinct pages successfully displayed or saved during the session, including unread, partially read and illegible pages. Exclude failed loads and catalogue entries. Later, report updated coverage with a timestamp using the same A and adding only newly completed pages to the numerator.
+
+For missing data or a zero denominator, report the affected measure as unavailable and explain why. Mark incomplete logs as partial. Example: in 30 billed minutes, 12 distinct pages acquired and 9 fully read give 18 pages per paid hour and 75% coverage. Two readers waiting 3 and 2 minutes contribute 5 agent-minutes even if they wait simultaneously. Finishing two more pages offline raises coverage to 11/12 (91.7%). Paid throughput stays at 18.
+
 ## Resuming and saving a case
 
 After a break reconcile the current plan, relevant register rows, corrections and latest user decisions. Check current files before relying on an old report, repeating a question or rerunning a search. Before repeating a search or treating someone as a new lead, look for a saved record or identity assessment using known locators and relevant name forms or roles. A baptism can be filed under its godparent, and an earlier note may already distinguish a namesake. For dispersed case files, use an available local text search on targeted name and locator variants. Open the underlying entry and prior decision before reusing a match. Qualify gaps for files or formats the search did not cover. On handoff state how much history is available: full export, excerpts or summary. Leave missing history open and distinguish agent proposals from owner decisions. If interrupted before deciding how to apply a finding, record the material, open decision, reason and next step in the existing plan. Reconcile relevant changes under case rules while continuing other checks.
