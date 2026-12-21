@@ -19,6 +19,35 @@ Use when resuming a case, coordinating already agreed parallel work, or when cat
 
 **After access ends.** Reconcile each return against available originals or permitted copies, resolve conflicting readings, update registers and run the usual stop check. Report confirmed links, candidates, gaps and next-session priorities separately. Expiry closes the viewer window only. Continue useful offline and public work.
 
+### Run the paid archive collector
+
+Use `scripts/paid_archive.py` from the full skill checkout on one trusted host. Prepare it before starting the timer. Use a new private directory outside the skill, one per access window and permission scope. Run the synthetic test before first use. Check the clock against the archive. Keep the existing case plan and one signed-in viewer. This helper coordinates local work only. It never signs in, launches models, grants permission, or judges handwriting.
+
+1. **Set permissions first.** Without permission to retain copies, omit `--retain`, use one reader (the operator), call `seen CASE-FRAME` on successful display, and read in the viewer. Keep only permitted metadata. When retention and sharing are authorized, list only approved workers and use a local folder restricted to those users. Keep passwords, session links, personal names and case contents out of IDs and error strings.
+2. **Prepare the roster.** In the example, two primary readers and a preapproved researcher can read saved frames. Count reviewers, scouts and the coordinator toward the overall 15-helper limit. Use one reader ID per worker, one active task per ID. The operator routes work from the private queue to actual agents. Coordinate the remaining slots with the case dispatcher.
+
+```sh
+# Replace these examples with an absolute private path, actual start with offset and billed minutes.
+S=/private/case/window-01
+P=scripts/paid_archive.py
+python3 "$P" "$S" init 2026-01-01T10:00:00+03:00 60 --readers R1 R2 --reserve D1 --retain
+python3 "$P" "$S" watch
+```
+
+3. **Automate acquisition.** Track the foreground watcher in a separate terminal until expiry. Have the capture tool publish each verified, complete image by atomic rename into `$S/incoming/CASE-FRAME-ZOOM.jpg` (also PNG, JPEG or WebP). CASE uses letters, digits or underscores, FRAME is a consistent integer string, and the optional suffix is unique per exposure. Never overwrite an input. Use the same key for known duplicate spreads. Hashes identify copies. Different frame keys remain separate even with identical bytes. The watcher polls every two seconds, counts each key once, preserves permitted copies and writes `latest.json`. Check the first capture and monitor freshness. Restart the same watcher after interruption. For exact boundaries or other filenames use the direct hook instead of the inbox. Invoke `capture CASE-FRAME /absolute/file.jpg` immediately after each successful save. Log `attempt CASE-FRAME` before viewer work and `fail CASE-FRAME timeout` on failure in either mode. The inbox uses the file’s last write time, and the direct hook uses the host clock. Use fresh captures without preserved timestamps. A final scan recovers files saved before expiry. Neither mode establishes viewer opening time. Report missing events separately.
+4. **Read and return.** Use the following commands as event hooks in the worker loop. Request work only when actually ready. Poll `next` again on an empty result, stopping for reassignment, a break or expiry. Pass the returned file and its research question only to its authorized reader. Call `finish` immediately on the reader’s explicit verdict. A negative result can be full. Thumbnails or partial pages cannot.
+
+```sh
+python3 "$P" "$S" next R1
+# Use the actual returned key and a private evidence reference.
+python3 "$P" "$S" finish R1 42-7 full note-17
+python3 "$P" "$S" report
+```
+
+5. **Balance the queue.** The default buffer holds an active frame and one more per reader. Ready readers may take unstarted surplus. When primary buffers fill, the collector assigns overflow to authorized reserves. Check `reserve_used` and `queues`, pause the corresponding public research and have that worker pull its task. Use `release R1` before breaks or reassignment, `resume R1` on return and `renew R1` before a long reading exceeds the default 300-second lease. Reconcile expired or disconnected work before restarting. Use `partial` or `illegible` with evidence, then `retry CASE-FRAME` when better material is available.
+6. **Check every five minutes.** Inspect separate new-frame and completed-frame rates, raw captures, failures, unread counts and alerts. Investigate an intake drop over 30% against the previous full interval. Check connectivity and targets before drawing conclusions. Reassign eligible researchers if the backlog persists. When readers lack images, prioritize delivery. Verify receipt with the worker if a coordinator proxies commands. Check interrupted_waits and open_waits. The measured interval ends at delivery by the helper. Delivery lag overlaps that interval. Never add them together or infer human idle time from either alone.
+7. **Close and preserve.** Run `report` at expiry and after offline work. Keep the private database and permitted images together. Check `unread`, `missing_unread`, `open_waits` and disabled readers before cleanup. Preserve unread copies through verification within authorized retention limits. If permission ends first, remove copies as required and record gaps and reopening coordinates. The tool never deletes images automatically. Keep reports private and reconcile full verdicts with evidence before updating the family tree.
+
 ### Measure every paid session
 
 Before the first assignment, add these fields to the private range log. Record events as they happen, using timestamps with UTC offsets. Keep the log outside the skill.
