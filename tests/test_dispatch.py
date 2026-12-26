@@ -258,6 +258,49 @@ class DispatchTest(unittest.TestCase):
         self.task['resolved_steps'] = {'S2': 'Checked the mirror on p. 7'}
         self.assertEqual(self.stop(0)['decision'], 'review_scope')
 
+    def test_expansion_checks_unassigned_and_shared_history(self):
+        self.plan['expand_sources'] = True
+        self.task.update(gap='Find original birth page', range_key='E')
+        self.add('search-log', search_id='S2', source_or_domain='BOOKS', filters=' vol   2 ')
+        self.add('search-log', search_id='S3', target_person_ids='P2',
+                 source_or_domain='books', filters='vol 2')
+        result = self.check()
+        self.assertEqual(result['review'], ['one'])
+        self.assertEqual(result['overlap']['one'], ['S2', 'S3'])
+        self.task['retry_reason'] = 'Previously uninspected supplements'
+        self.assertEqual(self.check()['dispatch'][0]['id'], 'one')
+
+    def test_expansion_blocks_reworded_work_and_prior_ranges(self):
+        self.plan.update(expand_sources=True, known_ranges=['Repository / 1 / 7 / pp 2-3'])
+        self.task.update(gap='Check original', range_key='repository / 1 / 7 / pp 2-3')
+        self.assertEqual(self.check()['review'], ['one'])
+        self.task.update(range_key='repository / 1 / 7 / pp 4-5')
+        self.plan['tasks'].append(dict(self.task, id='again', source='mirror', question='Baptism?'))
+        result = self.check()
+        self.assertEqual([x['id'] for x in result['dispatch']], ['one'])
+        self.assertEqual(result['review'], ['again'])
+        self.assertEqual(result['overlap']['again'], ['task:one'])
+
+    def test_expansion_requires_gap(self):
+        self.plan.update(expand_sources=True)
+        self.assertIn('gap', self.check(2))
+
+    def test_expansion_reserves_only_eligible_ranges(self):
+        self.plan['expand_sources'] = True
+        self.task.update(gap='Check original', range_key='folio')
+        twin = dict(self.task, id='other', source='mirror', priority=10, after=['one'])
+        self.plan['tasks'].append(twin)
+        self.assertEqual(self.check()['dispatch'][0]['id'], 'one')
+        twin.pop('after')
+        self.plan['tasks'].append(dict(twin, id='limit', locator='vol 4', access='rate_limit'))
+        self.assertEqual(self.check()['dispatch'][0]['id'], 'one')
+        self.plan['tasks'].pop()
+        self.task.update(state='running', seconds=1)
+        twin['retry_reason'] = 'New scan'
+        self.assertEqual(self.check()['dispatch'], [])
+        twin.pop('range_key')
+        self.assertIn('range_key', self.check(2))
+
     def test_new_routes(self):
         from scripts.find_sources import catalogue
         urls = {row.url for row in catalogue((ROOT / 'references/seed-sources.md').read_text(encoding='utf8'))}

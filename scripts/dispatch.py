@@ -159,6 +159,38 @@ def stop_check(tasks, searches, used, status, incomplete, handoff_ids):
     return dict(decision=decision, unmapped_search_ids=missing, unresolved_next_steps=pending)
 
 
+def expansion_index(plan, searches):
+    """Match exact logged scopes across people and shared record IDs across mirrors."""
+    ranges, logged = defaultdict(list), defaultdict(list)
+    known = plan.get('known_ranges', [])
+    if not isinstance(known, list) or not all(isinstance(k, str) and k.strip() for k in known):
+        raise ValueError('known_ranges must contain nonempty string keys')
+    for key in known:
+        ranges[norm(key)].append('prior:' + key)
+    for sid, row in searches.items():
+        logged[norm(row['source_or_domain']), norm(row['filters'])].append(sid)
+    overlap, live = {}, {}
+    for task in plan['tasks']:
+        state = task.get('state', 'ready')
+        if state == 'ready':
+            required(task, 'gap', 'range_key')
+        elif state == 'running':
+            required(task, 'range_key')
+            key = norm(task['range_key'])
+            if key in live:
+                raise ValueError('duplicate running range')
+            live[key] = task['id']
+        elif state == 'inspected' and task.get('range_key'):
+            ranges[norm(task['range_key'])].append('task:' + task['id'])
+    for task in plan['tasks']:
+        if task.get('state', 'ready') == 'ready':
+            pair = norm(task['source']), norm(task['locator'])
+            hits = logged[pair] + ranges[norm(task['range_key'])]
+            if hits:
+                overlap[task['id']] = hits
+    return overlap, live
+
+
 def report(case, plan, *, check_stop=False):
     people, claims, artifacts, searches = history(case)
     tasks = plan['tasks']
@@ -177,6 +209,10 @@ def report(case, plan, *, check_stop=False):
     for task in tasks:
         validate(task, people, seen)
     prerequisites(tasks)
+    expand = plan.get('expand_sources', False)
+    if type(expand) is not bool:
+        raise ValueError('expand_sources must be true or false')
+    overlap, live = expansion_index(plan, searches) if expand else ({}, {})
     by_id = {t['id']: t for t in tasks}
     finished = {t['id'] for t in tasks if t.get('state') == 'inspected'}
     waiting = {}
@@ -235,9 +271,9 @@ def report(case, plan, *, check_stop=False):
                 checkpoints[tid] = 'continue' if progress == 'pages' else 'inspect_or_pivot'
         else:
             prior = people[task['person']]['searches']
-            if not task.get('retry_reason') and any(
+            if not task.get('retry_reason') and (tid in overlap or any(
                     norm(r['source_or_domain']) == source and norm(r['filters']) == norm(task['locator'])
-                    for r in prior):
+                    for r in prior)):
                 review.append(tid)
             else:
                 ready.append(task)
@@ -255,8 +291,16 @@ def report(case, plan, *, check_stop=False):
     dispatch = []
     for task in sorted(ready, key=lambda t: -t.get('priority', 0)):
         source = norm(task['source'])
+        if expand:
+            key = norm(task['range_key'])
+            if key in live:
+                overlap.setdefault(task['id'], []).append('task:' + live[key])
+                review.append(task['id'])
+                continue
         if len(dispatch) + running >= slots or source in busy or source in paused:
             continue
+        if expand:
+            live[key] = task['id']
         busy.add(source)
         dispatch.append(dict(task, query_prefix=scope(task), history=people[task['person']],
                              first_action='inspect' if task.get('access') == 'open' else 'probe_image'))
@@ -279,7 +323,7 @@ def report(case, plan, *, check_stop=False):
     status = 'open' if active else 'blocked' if handoffs else 'review_scope'
     incomplete = [t['id'] for group in handoffs.values() for t in group
                   if not t.get('blocker') or not t.get('next_step')]
-    result = dict(status=status, waiting=waiting, dispatch=dispatch, review=review, handoffs=handoffs,
+    result = dict(status=status, overlap=overlap, waiting=waiting, dispatch=dispatch, review=review, handoffs=handoffs,
                 incomplete_handoffs=incomplete,
                 followups=followups, checkpoints=checkpoints, metrics=metrics,
                 pause_sources=sorted(paused), running=running)

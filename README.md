@@ -135,6 +135,7 @@ references/
   field-lessons.md               practical lessons from a real case
   changelog.md                   release history
   research-coordination.md       resuming cases, coordinating parallel work, research overhead
+  timeline-gaps.md               expected records by person, gap statuses and next checks
   search-result-validation.md    saved searches, catalog-vs-book discrepancies, archival reference errors
   metric-books-scans.md          reading parish register scans: transcription, register search, coverage
   table-indexes.md               searching and grouping rows in local CSV/XLSX/JSON record tables
@@ -143,6 +144,7 @@ references/
   russia-records-access.md       Russian ЗАГС certificates, repression and rehabilitation files, burials
   saint-petersburg-leningrad.md  St Petersburg, Petrograd and Leningrad: 20th-century urban routes
   orenburg-chelyabinsk-verkhneuralsk.md  Chelyabinsk and Verkhneuralsk districts of Orenburg Governorate
+  kuban-black-sea-cossacks.md    Black Sea Cossack Host and the Kuban: lists, parishes and settlers from Ukraine
   regional-source-routes.md      historical Belarus and Ukraine, by jurisdiction and record type
   regional-routes-mari-pavlodar-uzbekistan.md  regional routes for Mari El, Pavlodar and Uzbekistan
   armenia-south-caucasus.md      Armenia and the South Caucasus: names, communities and archives
@@ -215,3 +217,7 @@ Special thanks to [Viktor](https://tiulp.in/) for the conversations about using 
 ### Checking whether research can stop
 
 Use this fork’s full checkout. For multi-route research run `python3 scripts/dispatch.py /private/case /private/case/plan.json --check-stop` before closing the case. Exit 3 means continue, 4 means externally blocked and 2 means repair the inputs. Exit 0 permits a [manual scope review](references/dispatch.md#before-stopping). The helper cannot keep a chat running by itself.
+
+Thanks to [Roman Sytnyk](https://github.com/RomanSytnyk) for his contributions to genealogical research workflows, GEDCOM analysis, regional archive discovery, historical source verification, handwritten record search and automated testing.
+
+For a continuing search enable [source expansion](references/dispatch.md#source-expansion) to compare planned work with earlier searches, including unassigned rows and the same original on different sites. Run `python3 -m unittest discover -s tests -p test_dispatch.py` for the coordinator checks.

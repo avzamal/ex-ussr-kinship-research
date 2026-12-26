@@ -70,3 +70,11 @@ Reconcile every log row, including earlier unassigned searches. On the relevant 
 | 0 | review_scope | Compare the original request, current evidence and worker returns against the plan. Add overlooked routes and continue. Finish only after this review finds no useful accessible work. |
 
 The command cannot see omitted questions, test the truth of a blocker or control chat runtime. If the coordinator is unavailable, perform and record the same review manually. Never wait for an arbitrary number of minutes to pass.
+
+## Source expansion
+
+For a continuation set `"expand_sources": true` in the private plan. Give each ready assignment a `gap` describing the missing evidence and a `range_key` identifying the original collection, volume and page range across aliases and mirrors. Example: `"gap":"Verify the bride’s father in the marriage entry", "range_key":"archive A / 18 / 3 / 98 / ff 10-16"`. Seed `known_ranges` with the equivalent keys from past reports and image receipts. Keep a single spelling per original. The dispatcher compares exact normalized keys and exact source/locator pairs across logged people including unassigned rows. It cannot infer partial overlap, missing history or variant URLs. Split overlapping ranges and verify earlier coverage manually.
+
+Read `overlap` before assigning work. Reuse earlier findings. A distinct column, missing half of an entry, better scan or newly available access can justify a specific `retry_reason`. Do not change wording to clear a review. For a stalled search, change the record creator: try an employer, school, tax authority, court, sibling’s marriage, sponsor or contemporary press. Use `scripts/find_sources.py --suggest` with place and topic, and [source follow-ups](source-followups.md) where applicable. Check whether a cited original is accessible before spending a search on an index.
+
+Each return should separate new supported facts, newly inspected ranges without matches, new locators, repeats and access barriers. Require a citation and the previous coverage boundary. A duplicate merits no discovery credit. If practical, reassign that slot to a previously unexamined route. Preserve contrary evidence and distinguish independent records from copies.
